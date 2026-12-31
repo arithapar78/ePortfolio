@@ -61,6 +61,10 @@ if(det){
   btn.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(D.length-1);
 }
 
+/* Debate card: long on phones, so it opens on request */
+const more=$('.more');
+if(more)more.addEventListener('click',()=>{const on=$('#cardbody').classList.toggle('open');more.setAttribute('aria-expanded',on);more.textContent=on?'Show less':'Show the full card'});
+
 /* EcoPrompt idea: cross out words the AI does not need */
 const box=$('#prompt');
 if(box){
