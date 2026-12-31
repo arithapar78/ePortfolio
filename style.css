@@ -174,7 +174,7 @@ mark{background:linear-gradient(transparent 12%,var(--hi) 12% 90%,transparent 90
 .door+.door{border-left:0;border-top:3px solid var(--ink)}
 .door b,.door.b b{font-size:24px}.door span{font-size:16px}
 .play{bottom:14px}.play span{display:none}
-.ath .hero>svg{opacity:.3;right:-150px}
+.ath .hero>svg{display:none}.ath .lead{min-height:0}
 .games{grid-template-columns:1fr}.games li+li{border-left:0;border-top:3px solid var(--ink)}
 .wall,.booth{grid-template-columns:1fr}
 .rows div{grid-template-columns:1fr}
