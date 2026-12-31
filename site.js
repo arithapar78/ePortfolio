@@ -61,17 +61,6 @@ if(det){
   btn.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(D.length-1);
 }
 
-/* Build: project explorer */
-const tabs=$$('.list button');
-if(tabs.length){
-  const open=(id,push)=>{const t=tabs.find(b=>b.dataset.id===id)||tabs[0];
-    tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+b.dataset.id).hidden=!on});
-    if(push)history.replaceState(null,'','#'+t.dataset.id)};
-  tabs.forEach((b,i)=>{b.addEventListener('click',()=>open(b.dataset.id,1));
-    b.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];open(n.dataset.id,1);n.focus()})});
-  addEventListener('hashchange',()=>open(location.hash.slice(1)));open(location.hash.slice(1));
-}
-
 /* EcoPrompt idea: cross out words the AI does not need */
 const box=$('#prompt');
 if(box){
